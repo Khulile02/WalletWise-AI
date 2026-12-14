@@ -1,0 +1,119 @@
+:root {
+  /* ======================================================
+     BACKGROUNDS
+     ====================================================== */
+
+  --color-bg: #06131d;
+  --color-bg-deep: #020c13;
+
+  --color-sidebar: #081a28;
+  --color-topbar: #061621;
+
+  --color-surface: #0a1d2b;
+  --color-surface-2: #0c2232;
+  --color-surface-3: #102d40;
+
+  --color-card: #0b2030;
+  --color-card-hover: #0e293c;
+
+  /* ======================================================
+     BRAND / ACCENTS
+     ====================================================== */
+
+  --color-primary: #078b89;
+  --color-primary-hover: #0aa5a2;
+
+  --color-accent: #0783a7;
+  --color-accent-light: #12a7c2;
+
+  --color-border: #16445d;
+  --color-border-light: #17627e;
+
+  --color-glow: rgba(0, 174, 190, 0.12);
+
+  /* ======================================================
+     TEXT
+     ====================================================== */
+
+  --color-text: #f3f7fa;
+  --color-text-secondary: #a5bac6;
+  --color-text-muted: #668493;
+
+  --color-heading: #ffffff;
+
+  /* ======================================================
+     FINANCIAL COLOURS
+     ====================================================== */
+
+  --color-positive: #00d97e;
+  --color-negative: #ff3b4f;
+  --color-warning: #f4b942;
+  --color-info: #12a7c2;
+
+  /* ======================================================
+     INPUTS
+     ====================================================== */
+
+  --color-input-bg: #071925;
+  --color-input-border: #153e54;
+  --color-input-focus: #078b89;
+
+  /* ======================================================
+     SHADOWS
+     ====================================================== */
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  /* ======================================================
+     RADIUS
+     ====================================================== */
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ======================================================
+     SPACING
+     ====================================================== */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ======================================================
+     TYPOGRAPHY
+     ====================================================== */
+
+  --font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 26px;
+  --font-size-2xl: 32px;
+
+  /* ======================================================
+     LAYOUT
+     ====================================================== */
+
+  --sidebar-width: 190px;
+  --topbar-height: 58px;
+
+  --page-max-width: 1600px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}

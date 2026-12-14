@@ -1,0 +1,63 @@
+.app-page {
+  width: 100%;
+
+  min-height: calc(100vh - var(--topbar-height));
+
+  padding: var(--space-xl);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-lg);
+
+  margin-bottom: var(--space-xl);
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xs);
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-lg);
+}
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  gap: var(--space-md);
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.span-4 {
+  grid-column: span 4;
+}
+
+.span-6 {
+  grid-column: span 6;
+}
+
+.span-8 {
+  grid-column: span 8;
+}
+
+.span-12 {
+  grid-column: span 12;
+}

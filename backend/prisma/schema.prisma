@@ -1,0 +1,871 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+ 
+// ENUMS
+ 
+
+enum ImportBatchStatus {
+  UPLOADED
+  REVIEW_REQUIRED
+  READY_TO_COMMIT
+  COMMITTED
+  FAILED
+}
+
+enum ImportRowDecision {
+  PENDING
+  IMPORT
+  CONFIRM_TRANSFER
+  CONFIRM_CARD_PAYMENT
+  CONFIRM_REFUND
+  CONFIRM_REVERSAL
+  IGNORE
+}
+
+enum WorkspaceRole {
+  OWNER
+  MEMBER
+}
+
+enum AccountType {
+  CURRENT
+  SAVINGS
+  CREDIT_CARD
+  LOAN
+  CASH
+  INVESTMENT
+  OTHER
+}
+
+enum BalanceBasis {
+  LEDGER
+  AVAILABLE
+  USER_ENTERED
+}
+
+enum TransactionDirection {
+  INFLOW
+  OUTFLOW
+}
+
+enum TransactionStatus {
+  PENDING
+  POSTED
+  REVERSED
+}
+
+enum CategoryType {
+  EXPENSE
+  INCOME
+  BOTH
+}
+
+enum GoalPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum DebtType {
+  CREDIT_CARD
+  PERSONAL_LOAN
+  REVOLVING_CREDIT
+  OVERDRAFT
+  VEHICLE_FINANCE
+  HOME_LOAN
+  STUDENT_LOAN
+  STORE_ACCOUNT
+  OTHER
+}
+
+enum DebtPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum BillFrequency {
+  ONCE
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum BillAmountType {
+  FIXED
+  VARIABLE
+}
+
+enum ExternalFactorType {
+  INFLATION
+  INTEREST_RATE
+  FUEL_PRICE
+  ELECTRICITY
+  EXCHANGE_RATE
+}
+
+enum ExternalFactorSource {
+  MANUAL
+  SYSTEM
+  API
+}
+
+enum SuggestionSource {
+  IMPORT
+  INSIGHT
+  FORECAST
+  PYTHON
+  USER_ACTIVITY
+  COMBINED
+}
+
+enum SuggestionType {
+  IMPORT_RESOLUTION
+  RECURRING_BILL
+  BUDGET_ADJUSTMENT
+  GOAL_ADJUSTMENT
+  DEBT_ADJUSTMENT
+  QUICK_ACTION
+}
+
+enum SuggestionStatus {
+  PENDING
+  ACCEPTED
+  APPLIED
+  DISMISSED
+  SNOOZED
+  EXPIRED
+}
+
+enum SuggestionSurface {
+  IMPORT_REVIEW
+  INSIGHTS_FEED
+  HOME_QUICK_ACTION
+  COACH
+}
+
+enum SuggestionActionType {
+  RESOLVE_IMPORT_ROW
+  CREATE_BILL
+  UPDATE_BILL
+  SET_CATEGORY_BUDGET
+  UPDATE_GOAL_CONTRIBUTION
+  UPDATE_DEBT_PAYMENT
+  OPEN_COACH
+  OPEN_BUDGET
+  OPEN_BILLS
+  OPEN_DEBTS
+  ADD_EXPENSE
+  NONE
+}
+
+enum UserActivityType {
+  SUGGESTION_VIEWED
+  SUGGESTION_APPLIED
+  SUGGESTION_DISMISSED
+  SUGGESTION_SNOOZED
+  QUICK_ACTION_USED
+  DOMAIN_VIEWED
+  COACH_USED
+}
+
+ 
+// USER AND AUTHENTICATION
+ 
+
+model User {
+  id          String  @id @default(uuid())
+  email       String  @unique
+  displayName String?
+
+  memberships    WorkspaceMember[]
+  sessions       Session[]
+  devices        Device[]
+  mfaCredentials MfaCredential[]
+  activities     UserActivity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Session {
+  id String @id @default(uuid())
+
+  userId   String
+  deviceId String?
+
+  ipAddress String?
+  userAgent String?
+
+  createdAt    DateTime @default(now())
+  lastActiveAt DateTime @default(now())
+  expiresAt    DateTime
+
+  revokedAt    DateTime?
+  revokeReason String?
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  refreshTokens RefreshToken[]
+
+  @@index([userId])
+  @@index([userId, revokedAt])
+  @@index([deviceId])
+  @@index([expiresAt])
+}
+
+model Device {
+  id String @id @default(uuid())
+
+  userId    String
+  deviceKey String
+
+  name       String?
+  deviceType String?
+  browser    String?
+  os         String?
+
+  userAgent String?
+
+  firstSeenAt   DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  lastIpAddress String?
+
+  trustedAt    DateTime?
+  revokedAt    DateTime?
+  revokeReason String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sessions Session[]
+
+  @@unique([userId, deviceKey])
+  @@index([userId])
+  @@index([userId, revokedAt])
+  @@index([lastSeenAt])
+}
+
+model RefreshToken {
+  id String @id @default(uuid())
+
+  sessionId String
+  tokenHash String @unique
+  familyId  String
+
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@index([sessionId, revokedAt])
+}
+
+model MfaCredential {
+  id String @id @default(uuid())
+
+  userId          String
+  type            String @default("TOTP")
+  secretEncrypted String
+
+  verifiedAt DateTime?
+  enabledAt  DateTime?
+  revokedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type])
+  @@index([userId])
+  @@index([userId, enabledAt])
+}
+
+model SecurityAuditEvent {
+  id String @id @default(uuid())
+
+  userId    String?
+  sessionId String?
+  deviceId  String?
+
+  eventType String
+  severity  String @default("INFO")
+
+  ipAddress String?
+  userAgent String?
+  metadata  Json?
+
+  occurredAt DateTime @default(now())
+
+  @@index([userId, occurredAt])
+  @@index([sessionId])
+  @@index([deviceId])
+  @@index([eventType, occurredAt])
+}
+
+ 
+// WORKSPACE
+ 
+
+model Workspace {
+  id   String @id @default(uuid())
+  name String
+
+  memberships WorkspaceMember[]
+  accounts    Account[]
+  categories  Category[]
+  merchants   Merchant[]
+  budgets     Budget[]
+  goals       Goal[]
+  debts       Debt[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bills           Bill[]
+  externalFactors ExternalFactor[]
+  importBatches   ImportBatch[]
+  suggestions     Suggestion[]
+  userActivities  UserActivity[]
+}
+
+model WorkspaceMember {
+  id String @id @default(uuid())
+
+  workspaceId String
+  userId      String
+
+  role WorkspaceRole @default(MEMBER)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([workspaceId, userId])
+  @@index([workspaceId])
+  @@index([userId])
+}
+
+ 
+// ACCOUNTS AND BALANCES
+ 
+
+model Account {
+  id String @id @default(uuid())
+
+  workspaceId String
+  name        String
+  institution String?
+
+  accountType AccountType
+  currency    String      @default("ZAR")
+  isActive    Boolean     @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  transactions     Transaction[]
+  balanceSnapshots BalanceSnapshot[]
+  importBatches    ImportBatch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, isActive])
+  @@index([workspaceId, accountType])
+}
+
+model BalanceSnapshot {
+  id String @id @default(uuid())
+
+  accountId String
+  amount    Decimal      @db.Decimal(19, 2)
+  basis     BalanceBasis
+
+  asOf DateTime @default(now())
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([accountId])
+  @@index([accountId, asOf])
+}
+
+ 
+// CATEGORIES AND MERCHANTS
+ 
+
+model Category {
+  id String @id @default(uuid())
+
+  workspaceId String
+  name        String
+  description String?
+
+  categoryType CategoryType @default(EXPENSE)
+  isActive     Boolean      @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  transactions        Transaction[]
+  defaultForMerchants Merchant[]
+  budgetAllocations   BudgetCategory[]
+  bills               Bill[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@index([workspaceId, isActive])
+}
+
+model Merchant {
+  id String @id @default(uuid())
+
+  workspaceId    String
+  name           String
+  normalizedName String
+
+  defaultCategoryId String?
+  isActive          Boolean @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  defaultCategory Category? @relation(fields: [defaultCategoryId], references: [id], onDelete: SetNull)
+
+  transactions Transaction[]
+  bills        Bill[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, normalizedName])
+  @@index([defaultCategoryId])
+}
+
+ 
+// TRANSACTIONS
+ 
+
+model Transaction {
+  id String @id @default(uuid())
+
+  accountId  String
+  categoryId String?
+  merchantId String?
+
+  amount    Decimal              @db.Decimal(19, 2)
+  direction TransactionDirection
+  status    TransactionStatus    @default(POSTED)
+
+  description  String?
+  merchantName String?
+  bookedAt     DateTime
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  importRows ImportRow[]
+
+  @@index([accountId])
+  @@index([categoryId])
+  @@index([merchantId])
+  @@index([bookedAt])
+  @@index([accountId, bookedAt])
+  @@index([status])
+}
+
+ 
+// IMPORTS
+ 
+
+model ImportBatch {
+  id String @id @default(uuid())
+
+  workspaceId String
+  accountId   String
+
+  sourceBank       String?
+  originalFilename String
+  mimeType         String?
+  fileSize         Int?
+  fileHash         String
+
+  status ImportBatchStatus @default(UPLOADED)
+
+  totalRows  Int @default(0)
+  validRows  Int @default(0)
+  failedRows Int @default(0)
+
+  parseErrors     Json?
+  analysisVersion String?
+  committedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  account   Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  rows        ImportRow[]
+  suggestions Suggestion[]
+
+  @@unique([workspaceId, accountId, fileHash])
+  @@index([workspaceId, createdAt])
+  @@index([accountId, createdAt])
+  @@index([status])
+}
+
+model ImportRow {
+  id String @id @default(uuid())
+
+  importBatchId String
+
+  rowNumber       Int
+  sourceRowNumber Int?
+
+  bookedAt              DateTime
+  description           String
+  normalizedDescription String?
+  reference             String?
+
+  amount    Decimal              @db.Decimal(18, 2)
+  direction TransactionDirection
+  balance   Decimal?             @db.Decimal(18, 2)
+
+  financialTreatment String?
+  reviewRequired     Boolean @default(false)
+  reviewData         Json?
+
+  decision ImportRowDecision @default(PENDING)
+
+  decisionCategoryId   String?
+  decisionMerchantName String?
+  decisionNote         String?
+
+  committedTransactionId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  importBatch ImportBatch @relation(fields: [importBatchId], references: [id], onDelete: Cascade)
+
+  committedTransaction Transaction? @relation(fields: [committedTransactionId], references: [id], onDelete: SetNull)
+
+  suggestions Suggestion[]
+
+  @@unique([importBatchId, rowNumber])
+  @@index([importBatchId, decision])
+  @@index([importBatchId, reviewRequired])
+  @@index([committedTransactionId])
+}
+
+ 
+// AI SUGGESTIONS
+ 
+
+model Suggestion {
+  id String @id @default(uuid())
+
+  workspaceId   String
+  importBatchId String?
+  importRowId   String?
+
+  source  SuggestionSource
+  type    SuggestionType
+  surface SuggestionSurface
+  status  SuggestionStatus  @default(PENDING)
+
+  priority   Int    @default(0)
+  score      Float  @default(0)
+  confidence Float?
+
+  title   String
+  message String
+
+  actionType    SuggestionActionType @default(NONE)
+  actionLabel   String?
+  actionPayload Json?
+
+  evidence  Json?
+  dedupeKey String
+
+  appliedEntityType String?
+  appliedEntityId   String?
+
+  snoozedUntil DateTime?
+  expiresAt    DateTime?
+  resolvedAt   DateTime?
+  appliedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  importBatch ImportBatch? @relation(fields: [importBatchId], references: [id], onDelete: Cascade)
+
+  importRow ImportRow? @relation(fields: [importRowId], references: [id], onDelete: SetNull)
+
+  activities UserActivity[]
+
+  @@unique([workspaceId, dedupeKey])
+  @@index([workspaceId])
+  @@index([workspaceId, status])
+  @@index([workspaceId, source, status])
+  @@index([workspaceId, surface, status])
+  @@index([importBatchId])
+  @@index([importRowId])
+  @@index([priority, score])
+}
+
+model UserActivity {
+  id String @id @default(uuid())
+
+  workspaceId  String
+  userId       String
+  suggestionId String?
+
+  type       UserActivityType
+  actionType SuggestionActionType?
+  surface    SuggestionSurface?
+
+  entityType String?
+  entityId   String?
+  metadata   Json?
+
+  occurredAt DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  suggestion Suggestion? @relation(fields: [suggestionId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, userId, occurredAt])
+  @@index([workspaceId, userId, type, occurredAt])
+  @@index([workspaceId, userId, actionType, occurredAt])
+  @@index([suggestionId, occurredAt])
+  @@index([workspaceId, entityType, entityId, occurredAt])
+}
+
+ 
+// BUDGET
+ 
+
+model Budget {
+  id String @id @default(uuid())
+
+  workspaceId String
+
+  year  Int
+  month Int
+
+  expectedIncome Decimal @db.Decimal(19, 2)
+
+  // New overall monthly spending limit
+  monthlyLimit Decimal? @db.Decimal(19, 2)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  allocations BudgetCategory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workspaceId, year, month])
+  @@index([workspaceId])
+  @@index([workspaceId, year, month])
+}
+
+ 
+// BUDGET CATEGORY
+ 
+
+model BudgetCategory {
+  id String @id @default(uuid())
+
+  budgetId   String
+  categoryId String
+
+  plannedAmount Decimal @db.Decimal(19, 2)
+
+  budget Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([budgetId, categoryId])
+  @@index([budgetId])
+  @@index([categoryId])
+}
+
+ 
+// GOALS
+ 
+
+model Goal {
+  id String @id @default(uuid())
+
+  workspaceId String
+  name        String
+  description String?
+
+  targetAmount Decimal @db.Decimal(19, 2)
+
+  currentAmount Decimal @default(0) @db.Decimal(19, 2)
+
+  plannedMonthlyContribution Decimal? @db.Decimal(19, 2)
+
+  targetDate DateTime
+
+  priority GoalPriority @default(MEDIUM)
+  isActive Boolean      @default(false)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, isActive])
+  @@index([targetDate])
+}
+
+ 
+// DEBTS
+ 
+
+model Debt {
+  id String @id @default(uuid())
+
+  workspaceId String
+  name        String
+  description String?
+
+  debtType DebtType
+
+  originalBalance Decimal? @db.Decimal(19, 2)
+  currentBalance  Decimal  @db.Decimal(19, 2)
+
+  interestRate Decimal? @db.Decimal(7, 4)
+
+  minimumPayment        Decimal @db.Decimal(19, 2)
+  plannedMonthlyPayment Decimal @db.Decimal(19, 2)
+
+  dueDay           Int?
+  startDate        DateTime?
+  targetPayoffDate DateTime?
+
+  priority DebtPriority @default(MEDIUM)
+  isActive Boolean      @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, isActive])
+  @@index([workspaceId, debtType])
+  @@index([priority])
+}
+
+ 
+// BILLS
+ 
+
+model Bill {
+  id String @id @default(uuid())
+
+  workspaceId String
+  categoryId  String?
+  merchantId  String?
+
+  name        String
+  description String?
+
+  expectedAmount Decimal @db.Decimal(19, 2)
+
+  amountType BillAmountType @default(FIXED)
+  frequency  BillFrequency  @default(MONTHLY)
+
+  startDate DateTime
+  endDate   DateTime?
+
+  autoPay  Boolean @default(false)
+  isActive Boolean @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@index([workspaceId, isActive])
+  @@index([workspaceId, frequency])
+  @@index([categoryId])
+  @@index([merchantId])
+  @@index([startDate])
+}
+
+ 
+// EXTERNAL FACTORS
+ 
+
+model ExternalFactor {
+  id String @id @default(uuid())
+
+  workspaceId String
+  type        ExternalFactorType
+
+  year  Int
+  month Int
+
+  changePercentage Decimal @db.Decimal(9, 4)
+
+  source ExternalFactorSource @default(MANUAL)
+
+  note     String?
+  isActive Boolean @default(true)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workspaceId, type, year, month])
+  @@index([workspaceId])
+  @@index([workspaceId, year, month])
+  @@index([workspaceId, type])
+}

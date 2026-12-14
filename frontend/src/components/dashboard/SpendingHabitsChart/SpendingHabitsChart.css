@@ -1,0 +1,1118 @@
+/* ======================================================
+   WALLET WISE AI — SPENDING HABITS
+
+   Native SVG implementation.
+   Fixed card and plot dimensions.
+   ====================================================== */
+
+.ww-sh-root {
+  --sh-chart-height: 160px;
+  --sh-toolbar-height: 30px;
+  --sh-month-height: 25px;
+
+  --sh-axis-width: 52px;
+  --sh-chart-right: 10px;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  gap: 3px;
+
+  margin: 0;
+  padding: 0;
+
+  color: #f1f8fb;
+
+  box-sizing: border-box;
+}
+
+.ww-sh-root *,
+.ww-sh-dialog * {
+  box-sizing: border-box;
+}
+
+/* ======================================================
+   TOOLBAR
+   ====================================================== */
+
+.ww-sh-root .ww-sh-toolbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 0 0 var(--sh-toolbar-height);
+
+  width: 100%;
+  min-width: 0;
+
+  height: var(--sh-toolbar-height);
+  min-height: var(--sh-toolbar-height);
+  max-height: var(--sh-toolbar-height);
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.ww-sh-toolbar > span {
+  display: none;
+}
+
+/* ======================================================
+   EDIT BUTTON
+   ====================================================== */
+
+.ww-sh-root .ww-sh-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  height: 26px;
+  min-height: 26px;
+
+  gap: 5px;
+
+  padding: 3px 9px;
+
+  background: #103244;
+  color: #67dfd9;
+
+  border: 1px solid #2a5b6b;
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ww-sh-root .ww-sh-edit:hover {
+  background: #174c5d;
+}
+
+.ww-sh-root .ww-sh-edit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ww-sh-edit svg {
+  flex-shrink: 0;
+}
+
+/* ======================================================
+   CATEGORY LEGEND
+   ====================================================== */
+
+.ww-sh-root .ww-sh-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  flex: 1 1 0;
+
+  width: auto;
+  min-width: 0;
+
+  height: 100%;
+  min-height: 0;
+
+  gap: 10px;
+
+  margin: 0;
+  padding: 0 2px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+}
+
+.ww-sh-legend::-webkit-scrollbar {
+  display: none;
+}
+
+.ww-sh-root .ww-sh-legend-item {
+  display: inline-flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  gap: 5px;
+  padding: 3px 0;
+
+  background: transparent;
+  color: #dce9ef;
+
+  border: none;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.2;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.ww-sh-root .ww-sh-legend-item:hover {
+  color: #ffffff;
+}
+
+.ww-sh-root .ww-sh-legend-item.is-hidden {
+  opacity: 0.35;
+}
+
+.ww-sh-legend-dot {
+  display: inline-block;
+
+  flex: 0 0 8px;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+/* ======================================================
+   GRAPH CONTAINER
+   ====================================================== */
+
+.ww-sh-root .ww-sh-overflow {
+  display: flex;
+  flex-direction: column;
+
+  flex: 0 0 auto;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+
+  gap: 3px;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+}
+
+/* ======================================================
+   FIXED PLOT
+   ====================================================== */
+
+.ww-sh-root .ww-sh-plot {
+  position: relative;
+
+  display: block;
+
+  flex: 0 0 var(--sh-chart-height);
+
+  width: 100%;
+  min-width: 0;
+
+  height: var(--sh-chart-height);
+  min-height: var(--sh-chart-height);
+  max-height: var(--sh-chart-height);
+
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+}
+
+/* ======================================================
+   NATIVE SVG
+
+   Explicit dimensions prevent invisible charts.
+   ====================================================== */
+
+.ww-sh-root .ww-sh-svg {
+  display: block !important;
+
+  width: 100% !important;
+
+  height: var(--sh-chart-height) !important;
+
+  min-height: var(--sh-chart-height) !important;
+
+  max-height: var(--sh-chart-height) !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  overflow: visible;
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ======================================================
+   Y-AXIS
+   ====================================================== */
+
+.ww-sh-root .ww-sh-axis-label {
+  fill: #bfd2db;
+
+  font-size: 10px;
+  font-weight: 400;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   GRID LINES
+   ====================================================== */
+
+.ww-sh-root .ww-sh-grid-line {
+  stroke: #214456;
+  stroke-width: 1;
+
+  stroke-dasharray: 3 4;
+
+  vector-effect: non-scaling-stroke;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   100% BUDGET REFERENCE LINE
+   ====================================================== */
+
+.ww-sh-root .ww-sh-budget-line {
+  stroke: #ad9669;
+  stroke-width: 1;
+
+  stroke-dasharray: 5 4;
+
+  opacity: 0.85;
+
+  vector-effect: non-scaling-stroke;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   CATEGORY LINES
+   ====================================================== */
+
+.ww-sh-root .ww-sh-category-line {
+  fill: none;
+
+  stroke-width: 2.2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  visibility: visible;
+  opacity: 1;
+
+  vector-effect: non-scaling-stroke;
+}
+
+/* ======================================================
+   SELECTED MONTH
+   ====================================================== */
+
+.ww-sh-root .ww-sh-selected-line {
+  stroke: #168d93;
+  stroke-width: 1;
+
+  stroke-dasharray: 4 4;
+
+  opacity: 0.4;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   HOVER INDICATOR
+   ====================================================== */
+
+.ww-sh-root .ww-sh-hover-line {
+  stroke: #739cae;
+  stroke-width: 1;
+
+  stroke-dasharray: 4 3;
+
+  opacity: 0.75;
+
+  pointer-events: none;
+}
+
+/* ======================================================
+   GRAPH TOOLTIP
+   ====================================================== */
+
+.ww-sh-tooltip {
+  position: absolute;
+
+  top: 4px;
+
+  z-index: 25;
+
+  display: flex;
+  flex-direction: column;
+
+  max-height: 155px;
+
+  gap: 6px;
+
+  padding: 10px;
+
+  background: #0a2231;
+  color: #ffffff;
+
+  border: 1px solid #2d586a;
+  border-radius: 6px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+  font-size: 10px;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.ww-sh-tooltip-title {
+  display: block;
+
+  margin-bottom: 2px;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ww-sh-tooltip-row {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+.ww-sh-tooltip-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.ww-sh-tooltip-heading > span:nth-child(2) {
+  flex: 1 1 0;
+
+  min-width: 0;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.ww-sh-tooltip-heading strong {
+  flex-shrink: 0;
+
+  font-weight: 650;
+}
+
+.ww-sh-tooltip-amount {
+  margin-left: 13px;
+
+  color: #9dbac6;
+
+  font-size: 10px;
+}
+
+/* ======================================================
+   MONTH SELECTOR
+   ====================================================== */
+
+.ww-sh-root .ww-sh-months {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  flex: 0 0 var(--sh-month-height);
+
+  height: var(--sh-month-height);
+  min-height: var(--sh-month-height);
+  max-height: var(--sh-month-height);
+
+  min-width: 0;
+
+  margin: 0 var(--sh-chart-right) 0 var(--sh-axis-width);
+
+  padding: 0;
+  gap: 0;
+
+  background: #0a1d2a;
+
+  border: 1px solid #2a4c5c;
+  border-radius: 4px;
+
+  overflow: hidden;
+}
+
+.ww-sh-root .ww-sh-months button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 100%;
+  min-height: 0;
+
+  padding: 0;
+
+  background: transparent;
+  color: #d5e3ea;
+
+  border: none;
+  border-radius: 0;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.ww-sh-root .ww-sh-months button:hover:not(:disabled) {
+  background: #1a5260;
+}
+
+.ww-sh-root .ww-sh-months button.is-selected {
+  background: #17697a;
+
+  color: #ffffff;
+
+  font-weight: 650;
+}
+
+.ww-sh-root .ww-sh-months button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ======================================================
+   LOADING AND EMPTY STATES
+   ====================================================== */
+
+.ww-sh-root .ww-sh-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 var(--sh-chart-height);
+
+  width: 100%;
+
+  height: var(--sh-chart-height);
+  min-height: var(--sh-chart-height);
+  max-height: var(--sh-chart-height);
+
+  padding: 12px;
+
+  color: #a7c3d0;
+
+  font-size: 11px;
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+.ww-sh-footnote {
+  display: none !important;
+}
+
+/* ======================================================
+   MISSING DATA WARNING
+   ====================================================== */
+
+.ww-sh-root .ww-sh-warning {
+  position: absolute;
+
+  top: -24px;
+  right: 8px;
+
+  margin: 0;
+  padding: 2px 4px;
+
+  color: #ffb86b;
+
+  font-size: 9px;
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+/* ======================================================
+   DASHBOARD INTEGRATION
+   ====================================================== */
+
+.dashboard-page .dashboard-main-upper {
+  --dash-spending-height: 260px;
+
+  --dash-upper-height: calc(
+    var(--dash-summary-height, 106px) + var(--dash-spending-height) +
+      var(--dash-gap, 10px)
+  );
+}
+
+/* ======================================================
+   OUTER SPENDING HABITS CARD
+   ====================================================== */
+
+.dashboard-page .dashboard-card.dashboard-spending-card {
+  --sh-card-height: 260px;
+
+  position: relative;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  flex: 0 0 var(--sh-card-height) !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: var(--sh-card-height) !important;
+  min-height: var(--sh-card-height) !important;
+  max-height: var(--sh-card-height) !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden;
+}
+
+/* ======================================================
+   DASHBOARD CARD HEADER
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .dashboard-card-header {
+  display: flex !important;
+  align-items: center !important;
+
+  flex: 0 0 31px !important;
+
+  height: 31px !important;
+  min-height: 31px !important;
+  max-height: 31px !important;
+
+  margin: 0 !important;
+  padding: 7px 10px 3px !important;
+}
+
+.dashboard-page .dashboard-spending-card .dashboard-card-header h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 650;
+
+  line-height: 1.2;
+}
+
+.dashboard-page .dashboard-spending-card .dashboard-card-header p {
+  display: none !important;
+}
+
+/* ======================================================
+   COMPONENT ROOT
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-root {
+  position: relative !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+
+  gap: 3px;
+
+  margin: 0 !important;
+  padding: 0 8px 5px !important;
+
+  overflow: visible !important;
+}
+
+/* ======================================================
+   DASHBOARD TOOLBAR
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-toolbar {
+  position: static !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  flex: 0 0 30px !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ======================================================
+   DASHBOARD LEGEND
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-toolbar > .ww-sh-legend {
+  display: flex !important;
+
+  flex: 1 1 0 !important;
+  flex-wrap: nowrap !important;
+
+  width: auto !important;
+  min-width: 0 !important;
+
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+
+  margin: 0 !important;
+  padding: 0 2px !important;
+
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* ======================================================
+   DASHBOARD GRAPH WRAPPER
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-overflow {
+  display: flex !important;
+  flex-direction: column !important;
+
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: visible !important;
+}
+
+/* ======================================================
+   DASHBOARD SVG PLOT
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-plot {
+  position: relative !important;
+
+  display: block !important;
+
+  flex: 0 0 160px !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: 160px !important;
+  min-height: 160px !important;
+  max-height: 160px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: visible !important;
+}
+
+.dashboard-page .dashboard-spending-card .ww-sh-plot .ww-sh-svg {
+  display: block !important;
+
+  width: 100% !important;
+
+  height: 160px !important;
+  min-height: 160px !important;
+  max-height: 160px !important;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ======================================================
+   DASHBOARD MONTH BUTTONS
+   ====================================================== */
+
+.dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-months {
+  position: static !important;
+
+  display: grid !important;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+
+  flex: 0 0 25px !important;
+
+  height: 25px !important;
+  min-height: 25px !important;
+  max-height: 25px !important;
+
+  margin: 0 10px 0 52px !important;
+
+  padding: 0 !important;
+}
+
+.dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-months button {
+  width: 100% !important;
+
+  height: 100% !important;
+  min-height: 0 !important;
+
+  padding: 0 !important;
+
+  font-size: 10px;
+}
+
+/* ======================================================
+   CATEGORY EDITOR BACKDROP
+   ====================================================== */
+
+.ww-sh-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 10000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 16px;
+
+  background: rgba(0, 6, 13, 0.82);
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ======================================================
+   CATEGORY EDITOR DIALOG
+   ====================================================== */
+
+.ww-sh-dialog {
+  box-sizing: border-box;
+
+  width: min(460px, 100%);
+
+  max-height: 85dvh;
+
+  padding: 20px;
+
+  background: #0b2332;
+  color: #eff8fc;
+
+  border: 1px solid #2a5e70;
+  border-radius: 10px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #285e6d transparent;
+}
+
+.ww-sh-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.ww-sh-dialog-header h3 {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.ww-sh-dialog-header p {
+  margin: 6px 0 15px;
+
+  color: #a4bbc5;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ww-sh-dialog-header > button {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 30px;
+
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  background: #123a4a;
+  color: #ffffff;
+
+  border: 1px solid #2b5b6e;
+  border-radius: 6px;
+
+  font-size: 23px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* ======================================================
+   SELECT ALL / CLEAR
+   ====================================================== */
+
+.ww-sh-selection-tools {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+.ww-sh-selection-tools button {
+  padding: 3px;
+
+  background: transparent;
+  color: #61d8d0;
+
+  border: none;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.ww-sh-selection-tools button:hover {
+  text-decoration: underline;
+}
+
+/* ======================================================
+   CATEGORY OPTIONS
+   ====================================================== */
+
+.ww-sh-category-options {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  max-height: 320px;
+
+  padding: 2px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #285e6d transparent;
+}
+
+.ww-sh-option {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 42px;
+
+  gap: 8px;
+
+  padding: 10px;
+
+  background: #102c3b;
+  color: #f0f6f9;
+
+  border: 1px solid #245366;
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.ww-sh-option:hover {
+  background: #174052;
+}
+
+.ww-sh-option:has(input:checked) {
+  background: #123b49;
+  border-color: #269b9e;
+}
+
+.ww-sh-option input {
+  flex: 0 0 15px;
+
+  width: 15px;
+  height: 15px;
+
+  margin: 0;
+
+  accent-color: #21bcb4;
+}
+
+.ww-sh-option > span:last-child {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.ww-sh-empty-editor {
+  grid-column: 1 / -1;
+
+  color: #a4bbc5;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ======================================================
+   EDITOR FOOTER
+   ====================================================== */
+
+.ww-sh-dialog-note {
+  display: none;
+}
+
+.ww-sh-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.ww-sh-dialog-actions button {
+  min-width: 75px;
+
+  padding: 9px 15px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.ww-sh-cancel {
+  background: #143344;
+  color: #e4f0f5;
+
+  border: 1px solid #315a6b;
+}
+
+.ww-sh-cancel:hover {
+  background: #20495b;
+}
+
+.ww-sh-save {
+  background: #27c7bd;
+  color: #071821;
+
+  border: 1px solid #27c7bd;
+
+  font-weight: 650;
+}
+
+.ww-sh-save:hover:not(:disabled) {
+  background: #4bddcf;
+}
+
+.ww-sh-save:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ======================================================
+   ACCESSIBILITY
+   ====================================================== */
+
+.ww-sh-edit:focus-visible,
+.ww-sh-legend-item:focus-visible,
+.ww-sh-months button:focus-visible,
+.ww-sh-dialog button:focus-visible,
+.ww-sh-option:focus-within {
+  outline: 2px solid #7ef6e9;
+  outline-offset: -2px;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+
+@media (max-width: 550px) {
+  .ww-sh-category-options {
+    grid-template-columns: 1fr;
+  }
+
+  .ww-sh-dialog {
+    padding: 16px;
+  }
+
+  .ww-sh-root .ww-sh-legend-item {
+    font-size: 10px;
+  }
+
+  .dashboard-page .dashboard-spending-card .ww-sh-root .ww-sh-months button {
+    font-size: 9px;
+  }
+}
+
+/* ======================================================
+   REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-sh-edit,
+  .ww-sh-legend-item,
+  .ww-sh-months button {
+    transition: none;
+    animation: none;
+  }
+}

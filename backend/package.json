@@ -1,0 +1,62 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "WalletWise AI backend",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed:dev": "node scripts/seedDev.js",
+    "test": "node --test",
+    "test:accounts": "node --test src/modules/finance/accounts/account.test.js",
+    "test:transactions": "node --test src/modules/finance/transactions/transaction.test.js",
+    "test:categories": "node --test src/modules/finance/categories/category.test.js",
+    "test:merchants": "node --test src/modules/finance/merchants/merchant.test.js",
+    "test:imports": "node --test src/modules/finance/imports/csv.parser.test.js src/modules/finance/imports/import.test.js",
+    "test:analytics": "node --test src/modules/finance/analytics/analytics.test.js",
+    "test:budgets": "node --test src/modules/finance/budgets/budget.test.js",
+    "test:goals": "node --test src/modules/finance/goals/goal.test.js",
+    "test:debts": "node --test src/modules/finance/debts/debt.test.js",
+    "test:bills": "node --test src/modules/finance/bills/bill.test.js",
+    "test:planning": "node --test src/modules/finance/planning/planning.test.js",
+    "test:insights": "node --test src/modules/intelligence/insights/insight.test.js",
+    "test:forecasts": "node --test src/modules/intelligence/forecasts/forecast.test.js",
+    "test:external-factors": "node --test src/modules/intelligence/externalFactors/externalFactor.test.js",
+    "test:scenarios": "node --test src/modules/intelligence/scenarios/scenario.test.js",
+    "test:coach": "node --test src/modules/intelligence/coach/coach.test.js",
+    "test:statements": "node --test src/modules/intelligence/statements/statement.test.js src/modules/intelligence/statements/statement.approval.test.js src/modules/intelligence/statements/statement.commit.test.js"
+  },
+  "keywords": [
+    "walletwise",
+    "finance",
+    "fintech",
+    "node",
+    "express",
+    "prisma",
+    "ai",
+    "groq"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "cors": "^2.8.6",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "groq-sdk": "^0.37.0",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.13",
+    "morgan": "^1.12.1",
+    "multer": "^2.0.2",
+    "pg": "^8.23.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^7.10.0",
+    "supertest": "^7.3.1"
+  }
+}

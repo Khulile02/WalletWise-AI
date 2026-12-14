@@ -1,0 +1,645 @@
+/* ======================================================
+   WALLET WISE AI
+   TOP MERCHANTS, DEBTS AND FINANCIAL PLAN
+   ====================================================== */
+
+.dashboard-page .dashboard-main-lower .ww-fw {
+  width: 100%;
+  min-width: 0;
+  color: #f5f8fc;
+  font-size: 12px;
+}
+
+/* ======================================================
+   MERCHANT HEADER AND SORTING
+   ====================================================== */
+
+.dashboard-page .ww-fw-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.dashboard-page .ww-fw-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #adc3cf;
+  font-size: 11px;
+}
+
+.dashboard-page .ww-fw-meta svg,
+.dashboard-page .ww-fw-merchant-icon svg,
+.dashboard-page .ww-fw-debt-icon svg {
+  width: 20px;
+  height: 20px;
+  color: #18a0a8;
+}
+
+.dashboard-page .ww-fw-meta button,
+.dashboard-page .ww-fw-more {
+  padding: 6px 9px;
+  border: 1px solid #24566a;
+  border-radius: 7px;
+  background: #0e2c3c;
+  color: #82d9dc;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-page .ww-fw-meta button:hover,
+.dashboard-page .ww-fw-more:hover {
+  background: #164558;
+  color: #fff;
+}
+
+/* ======================================================
+   SHARED MERCHANT / DEBT LISTS
+   ====================================================== */
+
+.dashboard-page .ww-fw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-page .ww-fw-merchant-row,
+.dashboard-page .ww-fw-debt-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px 9px;
+
+  border: 1px solid #183e54;
+  border-radius: 7px;
+
+  background: #091c2a;
+  color: #f4f8fb;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-page .ww-fw-merchant-row:hover,
+.dashboard-page .ww-fw-debt-row:hover {
+  border-color: #1e9ca4;
+  background: #123346;
+}
+
+.dashboard-page .ww-fw-merchant-icon,
+.dashboard-page .ww-fw-debt-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 31px;
+
+  width: 31px;
+  height: 31px;
+
+  background: #103247;
+
+  border: 1px solid #1b4b5b;
+  border-radius: 7px;
+}
+
+.dashboard-page .ww-fw-merchant-info,
+.dashboard-page .ww-fw-debt-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+
+  gap: 5px;
+  min-width: 0;
+}
+
+.dashboard-page .ww-fw-name {
+  color: #eff7fb;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .ww-fw-muted {
+  color: #9fb9c7;
+  font-size: 11px;
+}
+
+.dashboard-page .ww-fw-amount {
+  flex: 0 0 auto;
+  color: #3ad6cf;
+  font-weight: 800;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* ======================================================
+   PROGRESS BARS
+   ====================================================== */
+
+.dashboard-page .ww-fw-progress {
+  display: block;
+
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  border: 1px solid #235064;
+  border-radius: 999px;
+
+  background: #06131f;
+}
+
+.dashboard-page .ww-fw-progress > i {
+  display: block;
+
+  height: 100%;
+
+  background: #169b9f;
+  border-radius: inherit;
+}
+
+.dashboard-page .ww-fw-more {
+  display: block;
+  width: 100%;
+  margin-top: 11px;
+}
+
+.dashboard-page .ww-fw-empty {
+  margin: 12px 0;
+  padding: 17px 9px;
+
+  color: #9db7c5;
+
+  text-align: center;
+  font-size: 12px;
+}
+
+.dashboard-page .ww-fw-note {
+  margin: 14px 0 0;
+
+  color: #91acb9;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ======================================================
+   DEBT SUMMARY
+   ====================================================== */
+
+.dashboard-page .ww-fw-debt-summary {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dashboard-page .ww-fw-debt-summary > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+  padding: 10px 9px;
+
+  border: 1px solid #1a455b;
+  border-radius: 7px;
+
+  background: #102b3b;
+}
+
+.dashboard-page .ww-fw-debt-summary span {
+  color: #a3bdc9;
+  font-size: 10px;
+}
+
+.dashboard-page .ww-fw-debt-summary strong {
+  color: #f4faff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .ww-fw-debt-percent {
+  flex: 0 0 43px;
+
+  color: #49d1ce;
+
+  font-size: 11px;
+  text-align: right;
+}
+
+/* ======================================================
+   FINANCIAL PLAN SUMMARY
+   ====================================================== */
+
+.dashboard-page .ww-fw-plan-top {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.dashboard-page .ww-fw-plan-stat {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+  padding: 15px 13px;
+
+  border: 1px solid #1c4a60;
+  border-radius: 8px;
+
+  background: #0d2a3a;
+}
+
+.dashboard-page .ww-fw-plan-stat span {
+  color: #abc1cd;
+  font-size: 11px;
+}
+
+.dashboard-page .ww-fw-plan-stat strong {
+  color: #f4fbff;
+
+  font-size: clamp(15px, 1.8vw, 22px);
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .ww-fw-plan-stat.is-warning strong {
+  color: #ffb48f;
+}
+
+/* ======================================================
+   FINANCIAL PLAN PROGRESS
+   ====================================================== */
+
+.dashboard-page .ww-fw-plan-progress-head {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin: 18px 0 7px;
+
+  color: #b8ced7;
+  font-size: 11px;
+}
+
+.dashboard-page .ww-fw-plan-progress-head strong {
+  color: #61d8d2;
+}
+
+.dashboard-page .ww-fw-plan-track {
+  height: 11px;
+}
+
+.dashboard-page .ww-fw-plan-subfacts {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px 20px;
+  margin: 10px 0 18px;
+
+  color: #9fb9c7;
+  font-size: 11px;
+}
+
+.dashboard-page .ww-fw-plan-subfacts strong {
+  color: #eaf7fb;
+}
+
+.dashboard-page .ww-fw-plan-label {
+  margin: 0 0 10px;
+
+  color: #f5f8fc;
+  font-size: 14px;
+}
+
+/* ======================================================
+   CLICKABLE FINANCIAL PLAN BREAKDOWN
+   ====================================================== */
+
+.dashboard-page .ww-fw-plan-breakdown {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.dashboard-page .ww-fw-plan-item {
+  display: grid;
+
+  grid-template-columns: 9px minmax(0, 1fr) auto 15px;
+
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 45px;
+
+  padding: 9px 10px;
+
+  border: 1px solid #21475b;
+  border-radius: 7px;
+
+  background: #0b2230;
+  color: #e7f3f7;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-page .ww-fw-plan-item:hover,
+.dashboard-page .ww-fw-plan-item.is-selected {
+  background: #123a49;
+  border-color: #26969d;
+}
+
+.dashboard-page .ww-fw-plan-item strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dashboard-page .ww-fw-plan-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dashboard-page .ww-fw-chevron {
+  color: #4bcdca;
+  font-size: 17px;
+  text-align: right;
+}
+
+/* ======================================================
+   EXPANDED FINANCIAL PLAN DETAILS
+   ====================================================== */
+
+.dashboard-page .ww-fw-plan-details {
+  margin-top: 13px;
+
+  overflow: hidden;
+
+  border: 1px solid #225265;
+  border-radius: 8px;
+
+  background: #0b2230;
+}
+
+.dashboard-page .ww-fw-plan-details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+  padding: 11px 13px;
+
+  background: #103449;
+}
+
+.dashboard-page .ww-fw-plan-details-head h4 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.dashboard-page .ww-fw-plan-details-head button {
+  padding: 4px 7px;
+
+  border: 0;
+  background: transparent;
+
+  color: #4bd2cf;
+  cursor: pointer;
+}
+
+.dashboard-page .ww-fw-plan-detail-list {
+  padding: 2px 12px 7px;
+}
+
+.dashboard-page .ww-fw-plan-detail-row {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 11px 0;
+
+  border-bottom: 1px solid #1e4255;
+}
+
+.dashboard-page .ww-fw-plan-detail-row:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-page .ww-fw-plan-detail-row span {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+  min-width: 0;
+}
+
+.dashboard-page .ww-fw-plan-detail-row span strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .ww-fw-plan-detail-row span small {
+  color: #91aebc;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .ww-fw-plan-detail-row > strong {
+  color: #7bd6d2;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ======================================================
+   DETAILS DRAWERS
+   ====================================================== */
+
+.ww-fw-overlay,
+.ww-fw-overlay * {
+  box-sizing: border-box;
+}
+
+.ww-fw-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  justify-content: flex-end;
+
+  background: rgb(0 7 13 / 82%);
+  backdrop-filter: blur(3px);
+}
+
+.ww-fw-drawer {
+  width: min(460px, 100%);
+  height: 100%;
+
+  overflow-y: auto;
+
+  background: #081722;
+  color: #f4f8fc;
+
+  border-left: 1px solid #23566a;
+
+  box-shadow: -10px 0 45px #0007;
+}
+
+.ww-fw-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+  padding: 21px;
+
+  background: #103044;
+  border-bottom: 1px solid #1c485b;
+}
+
+.ww-fw-drawer-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ww-fw-drawer-head button {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #31647a;
+  border-radius: 7px;
+
+  background: #102536;
+  color: white;
+
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.ww-fw-drawer-content {
+  padding: 22px;
+}
+
+.ww-fw-eyebrow {
+  margin: 0 0 7px;
+
+  color: #7ac8ce;
+  font-size: 11px;
+}
+
+.ww-fw-big-money {
+  display: block;
+
+  margin-bottom: 17px;
+
+  color: #f8fbfd;
+  font-size: 31px;
+
+  overflow-wrap: anywhere;
+}
+
+.ww-fw-details {
+  margin: 15px 0;
+  border-top: 1px solid #214657;
+}
+
+.ww-fw-details > div {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 13px;
+  padding: 12px 0;
+
+  border-bottom: 1px solid #214657;
+}
+
+.ww-fw-details dt {
+  color: #9eb7c4;
+  font-size: 12px;
+}
+
+.ww-fw-details dd {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ww-fw-drawer .ww-fw-note {
+  margin: 13px 0;
+
+  color: #9bb7c4;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ww-fw-primary {
+  width: 100%;
+
+  margin-top: 15px;
+  padding: 11px;
+
+  background: #147f88;
+  color: #fff;
+
+  border: 1px solid #27b6b9;
+  border-radius: 8px;
+
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ww-fw-primary:hover {
+  background: #189fa7;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+
+@media (max-width: 800px) {
+  .dashboard-page .ww-fw-plan-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-page .ww-fw-plan-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .ww-fw-debt-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-page .ww-fw-plan-item {
+    grid-template-columns: 9px minmax(0, 1fr) auto 13px;
+  }
+
+  .ww-fw-drawer-head,
+  .ww-fw-drawer-content {
+    padding: 15px;
+  }
+}

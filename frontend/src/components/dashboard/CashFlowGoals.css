@@ -1,0 +1,671 @@
+/* ======================================================
+   WALLET WISE AI — CASH FLOW + GOALS
+   ====================================================== */
+
+.dashboard-page .ww-cf-card,
+.dashboard-page .ww-goals-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  border: 2px solid #13394e;
+  border-radius: 8px;
+
+  background: #071420;
+  color: #f4f8fc;
+  box-shadow: none;
+}
+
+/* ======================================================
+   SHARED HEADERS
+   ====================================================== */
+
+.dashboard-page .ww-finance-header {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 72px;
+  padding: 12px 42px;
+
+  background: #102e40;
+}
+
+.dashboard-page .ww-finance-header h2 {
+  margin: 0;
+
+  color: #fff;
+
+  font-size: clamp(19px, 5.3cqw, 29px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.dashboard-page .ww-finance-open {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 33px;
+  height: 33px;
+  padding: 4px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #17888f;
+
+  cursor: pointer;
+}
+
+.dashboard-page .ww-finance-open:hover {
+  background: #16465a;
+  color: #2fd7d0;
+}
+
+.ww-finance-open svg {
+  width: 29px;
+  height: 29px;
+}
+
+/* ======================================================
+   CASH FLOW CHART
+   ====================================================== */
+
+.dashboard-page .ww-cf-content {
+  padding: 5px 5px 5px;
+}
+
+.dashboard-page .ww-cf-chart {
+  width: 100%;
+  min-width: 0;
+  height: 142px;
+
+  background: #091522;
+  overflow: hidden;
+
+  cursor: crosshair;
+}
+
+.dashboard-page .ww-cf-chart svg {
+  display: block;
+}
+
+/* ======================================================
+   CASH FLOW MONTHS
+   ====================================================== */
+
+.dashboard-page .ww-cf-months {
+  display: grid;
+
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+
+  gap: 1px;
+  margin-top: 1px;
+
+  background: #18384d;
+  border: 1px solid #153950;
+}
+
+.dashboard-page .ww-cf-months button {
+  width: 100%;
+  min-width: 0;
+  min-height: 24px;
+
+  padding: 2px 0;
+
+  border: 0;
+
+  background: #081420;
+  color: #f1f4f8;
+
+  font-size: clamp(10px, 2.9cqw, 13px);
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.dashboard-page .ww-cf-months button:hover,
+.dashboard-page .ww-cf-months button:focus-visible {
+  background: #144355;
+  color: #4ce4d9;
+}
+
+/* ======================================================
+   CASH FLOW EMPTY STATE
+   ====================================================== */
+
+.dashboard-page .ww-cf-empty {
+  display: grid;
+  place-items: center;
+
+  min-height: 160px;
+  padding: 16px;
+
+  color: #96aeba;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ======================================================
+   GOAL LIST
+   ====================================================== */
+
+.dashboard-page .ww-goals-body {
+  position: relative;
+
+  min-height: 205px;
+  padding: 27px 15px 17px;
+}
+
+.dashboard-page .ww-goals-edit-shortcut {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: transparent;
+  color: #148990;
+
+  cursor: pointer;
+}
+
+.dashboard-page .ww-goals-edit-shortcut:hover {
+  background: #144156;
+  color: #28d6cf;
+}
+
+.ww-goals-edit-shortcut svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dashboard-page .ww-goals-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+/* ======================================================
+   INDIVIDUAL GOAL ROW
+   ====================================================== */
+
+.dashboard-page .ww-goals-row {
+  display: grid;
+
+  grid-template-columns:
+    27px
+    minmax(72px, 0.9fr)
+    minmax(60px, 1.25fr);
+
+  align-items: center;
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 34px;
+
+  padding: 4px 3px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+  color: #f5f8fc;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-page .ww-goals-row:hover,
+.dashboard-page .ww-goals-row:focus-visible {
+  background: #0d2938;
+}
+
+.ww-goals-icon {
+  display: grid;
+  place-items: center;
+
+  width: 25px;
+  height: 25px;
+
+  color: #12898c;
+}
+
+.ww-goals-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ww-goals-name {
+  min-width: 0;
+
+  font-size: clamp(12px, 3.65cqw, 18px);
+  font-weight: 800;
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+/* ======================================================
+   PROGRESS BAR
+   ====================================================== */
+
+.ww-goals-progress {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 11px;
+
+  border: 3px solid #12394d;
+  border-radius: 999px;
+
+  background: #091825;
+}
+
+.ww-goals-progress > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  background: #137f85;
+  border-radius: inherit;
+}
+
+.ww-goals-progress > i {
+  position: absolute;
+  top: 50%;
+
+  display: block;
+
+  width: 13px;
+  height: 13px;
+
+  transform: translate(-50%, -50%);
+
+  border: 2px solid #11545e;
+  border-radius: 50%;
+
+  background: #1b9599;
+  box-shadow: 0 0 0 3px #0c2636;
+}
+
+.dashboard-page .ww-goals-empty {
+  color: #a0b4c2;
+
+  font-size: 12px;
+  text-align: center;
+
+  padding: 20px 0;
+}
+
+/* ======================================================
+   DRAWER OVERLAY
+   ====================================================== */
+
+.ww-finance-overlay,
+.ww-finance-overlay * {
+  box-sizing: border-box;
+}
+
+.ww-finance-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  justify-content: flex-end;
+
+  background: rgba(0, 6, 12, 0.8);
+  backdrop-filter: blur(3px);
+}
+
+.ww-finance-drawer {
+  width: min(460px, 100%);
+  height: 100%;
+
+  overflow-y: auto;
+
+  background: #081722;
+  border-left: 1px solid #225269;
+
+  color: #f4f8fc;
+
+  box-shadow: -12px 0 45px rgba(0, 0, 0, 0.35);
+}
+
+/* ======================================================
+   DRAWER HEADER
+   ====================================================== */
+
+.ww-finance-drawer-head {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 22px 20px;
+
+  background: #102e40;
+  border-bottom: 1px solid #20495f;
+}
+
+.ww-finance-drawer-head small {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #31bdc1;
+
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.ww-finance-drawer-head h2 {
+  margin: 0;
+
+  font-size: 22px;
+  color: #fff;
+}
+
+.ww-finance-drawer-head button {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+
+  background: #0c2636;
+  color: #fff;
+
+  border: 1px solid #346176;
+  border-radius: 7px;
+
+  font-size: 26px;
+
+  cursor: pointer;
+}
+
+.ww-finance-drawer-head button:hover {
+  background: #1d4a5e;
+}
+
+.ww-finance-drawer-body {
+  padding: 21px;
+}
+
+.ww-finance-muted {
+  color: #a1b5c2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ======================================================
+   CHART TOOLTIP
+   ====================================================== */
+
+.ww-finance-tooltip {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+  padding: 10px 12px;
+
+  background: #0c2533;
+  color: #f0f8fa;
+
+  border: 1px solid #216174;
+  border-radius: 7px;
+
+  font-size: 11px;
+}
+
+.ww-finance-tooltip strong {
+  color: #41d7cf;
+}
+
+/* ======================================================
+   DRAWER ITEM LISTS
+   ====================================================== */
+
+.ww-cf-period-list,
+.ww-goals-overview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin: 20px 0;
+}
+
+.ww-cf-period-list button,
+.ww-goals-overview button {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+  padding: 12px;
+
+  background: #0a2231;
+  color: #e9f2f6;
+
+  border: 1px solid #20495d;
+  border-radius: 7px;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.ww-cf-period-list button:hover,
+.ww-cf-period-list button.is-selected,
+.ww-goals-overview button:hover {
+  border-color: #1ca0a4;
+  background: #103a4a;
+}
+
+/* ======================================================
+   FINANCIAL DETAILS
+   ====================================================== */
+
+.ww-finance-stats {
+  margin-top: 20px;
+}
+
+.ww-finance-stats h3 {
+  margin: 0 0 12px;
+}
+
+.ww-finance-stats > div:not(.ww-goals-detail-title) {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid #204254;
+
+  font-size: 12px;
+}
+
+.ww-finance-stats > div > span {
+  color: #a1b5c2;
+}
+
+.ww-finance-stats > div > strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ww-goals-detail-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ww-goals-detail-title svg {
+  width: 33px;
+  height: 33px;
+  color: #13a0a5;
+}
+
+.ww-goals-detail-title h3 {
+  font-size: 19px;
+}
+
+/* ======================================================
+   GOAL EDITOR
+   ====================================================== */
+
+.ww-goals-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ww-goals-form h3 {
+  margin: 0;
+}
+
+.ww-goals-form label {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ww-goals-form input {
+  width: 100%;
+  min-height: 42px;
+
+  padding: 8px 12px;
+
+  background: #0b2635;
+  color: #fff;
+
+  border: 1px solid #256075;
+  border-radius: 7px;
+
+  font-size: 15px;
+}
+
+/* ======================================================
+   DRAWER BUTTONS
+   ====================================================== */
+
+.ww-finance-primary,
+.ww-finance-secondary {
+  display: block;
+
+  width: 100%;
+  min-height: 39px;
+
+  margin-top: 11px;
+  padding: 9px 12px;
+
+  border: 1px solid #287580;
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.ww-finance-primary {
+  background: #147f86;
+  color: #fff;
+}
+
+.ww-finance-primary:hover {
+  background: #1b9da3;
+}
+
+.ww-finance-secondary {
+  background: #0b2736;
+  color: #c8e3e7;
+}
+
+.ww-finance-secondary:hover {
+  background: #153f52;
+}
+
+.ww-finance-primary:disabled,
+.ww-finance-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ww-finance-error {
+  color: #ff8585;
+  font-size: 12px;
+}
+
+.ww-finance-success {
+  color: #37d5b1;
+  font-size: 12px;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+
+@media (max-width: 520px) {
+  .dashboard-page .ww-finance-header {
+    min-height: 54px;
+  }
+
+  .dashboard-page .ww-finance-header h2 {
+    font-size: 21px;
+  }
+
+  .dashboard-page .ww-goals-body {
+    padding: 23px 10px 15px;
+  }
+
+  .dashboard-page .ww-goals-row {
+    grid-template-columns:
+      25px
+      minmax(70px, 1fr)
+      minmax(70px, 1.2fr);
+  }
+
+  .ww-finance-drawer-head,
+  .ww-finance-drawer-body {
+    padding: 16px;
+  }
+}

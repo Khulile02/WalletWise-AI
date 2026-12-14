@@ -1,0 +1,66 @@
+:root {
+  /* BACKGROUNDS */
+  --bg-main: #06131d;
+  --bg-deep: #020c13;
+
+  --sidebar-bg: #081a28;
+  --topbar-bg: #061621;
+
+  --surface-1: #0a1d2b;
+  --surface-2: #0c2232;
+  --surface-3: #102d40;
+
+  --card-bg: #0b2030;
+  --card-hover: #0e293c;
+
+  /* BRAND */
+  --primary: #078b89;
+  --primary-hover: #0aa5a2;
+
+  --accent: #0783a7;
+  --accent-light: #12a7c2;
+
+  /* BORDERS */
+  --border: #16445d;
+  --border-light: #17627e;
+
+  /* TEXT */
+  --text-primary: #f3f7fa;
+  --text-secondary: #a5bac6;
+  --text-muted: #668493;
+  --text-heading: #ffffff;
+
+  /* FINANCE */
+  --positive: #00d97e;
+  --negative: #ff3b4f;
+  --warning: #f4b942;
+  --info: #12a7c2;
+
+  /* INPUTS */
+  --input-bg: #071925;
+  --input-border: #153e54;
+
+  /* RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* SPACING */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* SHADOW */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  /* LAYOUT */
+  --sidebar-width: 190px;
+  --topbar-height: 58px;
+
+  /* TRANSITIONS */
+  --transition-fast: 0.15s ease;
+}

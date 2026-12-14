@@ -1,0 +1,268 @@
+/* ======================================================
+   CURRENT BUDGET CARD
+   ====================================================== */
+
+.ww-budget-card {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+  background: #071522;
+  border: 1px solid #173d52;
+}
+
+/* HEADER */
+
+.ww-budget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  background: #102e41;
+}
+
+.ww-budget-header h2 {
+  margin: 0;
+  color: #fff;
+  font-weight: 750;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+/* EXPAND ICON */
+
+.ww-budget-expand {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  background: transparent;
+  color: #168e9a;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ww-budget-expand:hover {
+  background: #17445a;
+  color: #60ddd5;
+}
+
+.ww-budget-expand:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ww-budget-expand svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* MAIN CONTENT */
+
+.ww-budget-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 15px;
+  color: #e9f5fa;
+  min-width: 0;
+}
+
+/* CIRCULAR CHART */
+
+.ww-budget-ring {
+  display: block;
+  width: min(100%, 178px);
+  height: auto;
+  overflow: visible;
+  margin: 2px auto 0;
+}
+
+.ww-budget-track {
+  fill: none;
+  stroke: #142636;
+  stroke-width: 15;
+}
+
+.ww-budget-ring-percent {
+  font-size: 28px;
+  font-weight: 800;
+  fill: #fff;
+}
+
+.ww-budget-ring-amount {
+  font-size: 10.5px;
+  font-weight: 650;
+  fill: #44a9b5;
+}
+
+/* CHART TEXT */
+
+.ww-budget-selection-label {
+  color: #9bbac6;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+  margin: 2px 0 7px;
+}
+
+.ww-budget-status {
+  color: #e0edf2;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  margin: 0 auto 12px;
+  max-width: 220px;
+}
+
+.ww-budget-over {
+  color: #ff6868 !important;
+}
+
+/* VIEW CATEGORIES BUTTON */
+
+.ww-budget-view-button {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #206375;
+  border-radius: 8px;
+  background: #0d3344;
+  color: #a5eae8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ww-budget-view-button:hover {
+  background: #175364;
+}
+
+/* ======================================================
+   CATEGORY BREAKDOWN
+   ====================================================== */
+
+.ww-budget-breakdown {
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #23495b;
+}
+
+.ww-budget-breakdown h3 {
+  color: #fff;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.ww-budget-help,
+.ww-budget-composition-note,
+.ww-budget-contribution {
+  color: #9bb6c3;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 4px 0 12px;
+}
+
+/* COLOURED SPENDING DISTRIBUTION */
+
+.ww-budget-composition {
+  width: 100%;
+  height: 9px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1a3241;
+}
+
+.ww-budget-composition span {
+  display: block;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+/* CATEGORY BUTTONS */
+
+.ww-budget-category-row {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  margin-top: 7px;
+  background: #0b2735;
+  border: 1px solid #1c4153;
+  border-radius: 9px;
+  text-align: left;
+  color: #f0f7fb;
+  cursor: pointer;
+}
+
+.ww-budget-category-row:hover,
+.ww-budget-category-row.is-selected {
+  background: #133a4c;
+  border-color: #25848e;
+}
+
+.ww-budget-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ww-budget-row-text {
+  min-width: 0;
+}
+
+.ww-budget-row-text strong {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ww-budget-row-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #91aab8;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ww-budget-category-row > strong {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ww-budget-contribution {
+  margin-top: 12px;
+  color: #5fd1cf;
+}
+
+/* KEYBOARD FOCUS */
+
+.ww-budget-expand:focus-visible,
+.ww-budget-view-button:focus-visible,
+.ww-budget-category-row:focus-visible {
+  outline: 2px solid #68e8e1;
+  outline-offset: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .ww-budget-header {
+    padding: 12px;
+  }
+
+  .ww-budget-body {
+    padding: 12px;
+  }
+}

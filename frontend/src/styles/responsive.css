@@ -1,0 +1,31 @@
+@media (max-width: 1100px) {
+  .span-3,
+  .span-4,
+  .span-6,
+  .span-8 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .span-3,
+  .span-4,
+  .span-6,
+  .span-8,
+  .span-12 {
+    grid-column: span 12;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+}

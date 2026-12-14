@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: walletwise-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: walletwise
+      POSTGRES_PASSWORD: walletwise_dev_password
+      POSTGRES_DB: walletwise_dev
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - walletwise_postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U walletwise -d walletwise_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  walletwise_postgres_data:
